@@ -1,0 +1,16 @@
+/* Desktop-only decorative pointer; native cursor remains in all form controls. */
+#north-pointer{display:none;position:fixed;left:0;top:0;width:52px;height:52px;z-index:9999;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0);will-change:transform;transition:opacity .15s}
+#north-pointer .north-star,#north-pointer .north-label{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s,scale .25s}
+#north-pointer .north-star svg{width:30px;height:30px;filter:drop-shadow(0 0 7px #e9c78e) drop-shadow(0 0 17px #e9c78788);animation:north-spin 12s linear infinite}
+#north-pointer .north-label{border:1px solid #e6c591;border-radius:50%;background:#13273fe8;color:#f8e3bf;font:500 10px var(--sans,Arial);letter-spacing:.07em;opacity:0;scale:.65}
+#north-pointer[data-mode=chapter] .north-star{opacity:0;scale:.5}#north-pointer[data-mode=chapter] .north-label{opacity:1;scale:1.55}
+#north-pointer[data-down=true] .north-star,#north-pointer[data-down=true] .north-label{scale:.75}
+@keyframes north-spin{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html.north-active #north-pointer{display:block;opacity:1}html.north-active,html.north-active *{cursor:none!important}
+html.north-active :is(textarea,input,select,[contenteditable=true]),html.north-active :is(textarea,input,select,[contenteditable=true]) *{cursor:auto!important}
+html.north-active :is(textarea,input:not([type=button])){cursor:text!important}
+.north-lit{position:relative;isolation:isolate}.north-lit::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle 180px at var(--light-x,50%) var(--light-y,50%),#ffdfa64a,transparent 95%);opacity:var(--light-on,0);transition:opacity .35s;mix-blend-mode:screen}
+.north-magnetic{translate:var(--mag-x,0px) var(--mag-y,0px);transition:translate .22s ease-out,background .25s,color .25s,transform .28s,box-shadow .28s!important}
+}
+@media print{#north-pointer{display:none!important}.north-lit::after{display:none!important}}
